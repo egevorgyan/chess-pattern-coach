@@ -27,19 +27,29 @@ Use `mvnw.cmd` instead of `./mvnw` in Windows cmd/PowerShell.
 - Not yet available: `docker compose up` (M1), `./mvnw verify -Pevals` (M2)
 
 ## Docs layout
-- `docs/kickoff.md` — original brief and rationale (historical; the spec wins on conflict)
-- `docs/specs/` — specs; `mvp.md` holds user stories US-01…US-13 and milestones M1–M4
-- `docs/architecture.md` — modules, boundaries, data flow (to be created)
-- `docs/adr/` — ADRs as `NNNN-title.md`, e.g. `0001-stockfish-in-app-image.md`
+- `docs/kickoff.md` — original brief and rationale. **Frozen**; the spec wins
+  on conflict.
+- `docs/specs/` — specs; `mvp.md` holds user stories US-01…US-13 and milestones
+  M1–M4. **Living**; changes need user approval.
+- `docs/architecture.md` — modules, boundaries, data flow (to be created).
+  **Living.**
+- `docs/adr/` — ADRs as `NNNN-title.md`, e.g. `0001-stockfish-in-app-image.md`.
+  **Immutable** once accepted; supersede with a new ADR.
 - `docs/plan.md` — task list (to be created); global ids `T-01`, `T-02`…,
-  each task with its milestone, stories and status
+  each task with its milestone, stories and status. **Updated every task.**
 
 ## Workflow
-1. Spec → design (architecture.md / ADR) → plan (plan.md) → one task at a time.
+1. `/sdd:kickoff` → `/sdd:define` → `/sdd:architect` (design → plan → analyze)
+   → one task at a time (feature-dev → code-review → commit-commands → merge)
+   → milestone close (claude-md-management).
+   When the user asks "what's next?", check `docs/` and `plan.md` and answer
+   with the current phase and the exact next command.
 2. Before any task, read the spec stories it implements and the relevant ADRs.
 3. Plan before editing: state the approach and files to touch, then implement.
 4. Work only on the current milestone; anything else goes to the backlog in plan.md.
-5. A new technical decision, or a change to one, needs an ADR before the code.
+5. Follow existing ADRs; if a design choice isn't covered, propose a new ADR
+   instead of deciding silently. A new technical decision, or a change to one,
+   needs an ADR before the code.
 
 ## Conventions
 - Everything in English: code, comments, docs, commits, PRs, README.
