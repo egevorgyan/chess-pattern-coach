@@ -11,11 +11,10 @@ matter as much as features. Scope and acceptance criteria: `docs/specs/mvp.md`.
 ## Stack
 - Java 25, Spring Boot 4.1.2 (Web MVC), Maven 3.10 via wrapper, single module
 - Tests: JUnit 5 (spring-boot-starter-webmvc-test)
-- Planned (see spec §7): Spring AI + Claude API, PostgreSQL + pgvector, local
-  ONNX embeddings, Stockfish binary inside the app image (UCI, local process),
-  chesslib, Spring AI MCP server (streamable HTTP), Testcontainers (real
-  Postgres and Stockfish; no live calls to Lichess, Chess.com or Claude in the
-  default suite)
+- Planned (spec §7): Spring AI + Claude API, PostgreSQL + pgvector, local ONNX
+  embeddings, Stockfish binary in the app image (UCI, local process), chesslib,
+  Spring AI MCP server (streamable HTTP), Testcontainers (real Postgres and
+  Stockfish; no live calls to Lichess, Chess.com or Claude in the default suite)
 - CI: GitHub Actions · Local infra: Docker Compose
 - Base package: `com.egevorgyan.chesspatterncoach`
 
@@ -31,8 +30,7 @@ Use `mvnw.cmd` instead of `./mvnw` in Windows cmd/PowerShell.
   on conflict.
 - `docs/specs/` — specs; `mvp.md` holds user stories US-01…US-13 and milestones
   M1–M4. **Living**; changes need user approval.
-- `docs/architecture.md` — modules, boundaries, data flow (to be created).
-  **Living.**
+- `docs/architecture.md` — modules, boundaries, data flow (pending). **Living.**
 - `docs/adr/` — ADRs as `NNNN-title.md`, e.g. `0001-stockfish-in-app-image.md`.
   **Immutable** once accepted; supersede with a new ADR.
 - `docs/plan.md` — task list (to be created); global ids `T-01`, `T-02`…,
@@ -53,11 +51,21 @@ Use `mvnw.cmd` instead of `./mvnw` in Windows cmd/PowerShell.
 
 ## Conventions
 - Everything in English: code, comments, docs, commits, PRs, README.
-- No over-engineering: the simplest design that meets the spec.
 - GitHub Flow: `main` is always green; branch `feat/t-01-<slug>`
   (lowercase task id); one PR per task; squash merge.
 - Conventional Commits (`feat:`, `fix:`, `docs:`, `test:`, `refactor:`, `chore:`).
 - Keep `Co-Authored-By:` trailers in commits and in squash-merge messages.
+
+## Coding principles
+- Think first: state assumptions; if something is ambiguous, ask instead of
+  picking silently. Push back if a simpler approach exists.
+- Simplicity: minimum code that meets the task. No speculative features,
+  abstractions or configurability.
+- Surgical changes: touch only what the task needs; match existing style;
+  don't refactor or reformat unrelated code. Mention dead code, don't
+  delete it.
+- Goal-driven: turn the task into a verifiable check (a failing test first),
+  then loop until it passes.
 
 ## Rules
 - No LLM-stated move, evaluation or class reaches the user unverified (spec US-07).
